@@ -54,12 +54,11 @@ import java.util.stream.Stream;
  * Главное окно приложения.
  *
  * Окно работает с логикой только через {@link BackupFacade}. Долгие операции
- * (копирование, восстановление, оценка) выполняются в фоне через SwingWorker,
- * чтобы окно не "зависало".
+ * (копирование, восстановление, оценка) выполняются в фоне через SwingWorker
  */
 public class MainWindow extends JFrame {
 
-    /** Долгая операция, которая возвращает текст для пользователя. */
+    
     @FunctionalInterface
     private interface BackgroundTask {
         String run() throws Exception;
@@ -81,7 +80,7 @@ public class MainWindow extends JFrame {
     private final JLabel statusLabel = new JLabel("Выберите исходную папку и папку-хранилище.");
     private final JProgressBar progressBar = new JProgressBar();
     private final List<JButton> actionButtons = new ArrayList<>();
-    /** Простой таймер внутри программы вместо Планировщика Windows (UR-5, FR-5). */
+    
     private final Timer scheduleTimer = new Timer(0, e -> onScheduledBackup());
     private boolean busy;
 
@@ -108,7 +107,7 @@ public class MainWindow extends JFrame {
         setLocationRelativeTo(null);
     }
 
-    // ================================================================ построение окна
+    
 
     private JPanel createJobPanel() {
         JPanel panel = new JPanel(new GridBagLayout());
@@ -125,7 +124,7 @@ public class MainWindow extends JFrame {
                 refreshBackupList();
             }
         });
-        storageField.addActionListener(e -> refreshBackupList()); // путь ввели вручную и нажали Enter
+        storageField.addActionListener(e -> refreshBackupList()); 
         storageField.setToolTipText("Любая папка, флешка или сетевой путь, например \\\\server\\backups");
 
         addRow(panel, c, 0, "Исходная папка:", sourceField, chooseSourceButton);
@@ -220,7 +219,7 @@ public class MainWindow extends JFrame {
         return panel;
     }
 
-    /** Кнопка, которая блокируется, пока идёт фоновая операция. */
+    
     private JButton createActionButton(String text, ActionListener action) {
         JButton button = new JButton(text);
         button.addActionListener(action);
@@ -228,7 +227,7 @@ public class MainWindow extends JFrame {
         return button;
     }
 
-    // ================================================================ действия пользователя
+    
 
     private void onEstimate() {
         BackupJob job = buildJobOrShowError();
@@ -333,7 +332,7 @@ public class MainWindow extends JFrame {
         refreshBackupList();
     }
 
-    /** Включает или выключает автоматическое копирование по таймеру. */
+    
     private void updateSchedule() {
         if (scheduleCheckBox.isSelected()) {
             int minutes = (Integer) intervalSpinner.getValue();
@@ -348,10 +347,10 @@ public class MainWindow extends JFrame {
         }
     }
 
-    /** Срабатывание таймера. Сообщения выводятся в строку состояния, а не всплывающими окнами. */
+    
     private void onScheduledBackup() {
         if (busy) {
-            return; // предыдущая операция ещё идёт — этот запуск пропускаем
+            return; 
         }
         final BackupJob job;
         try {
@@ -382,9 +381,9 @@ public class MainWindow extends JFrame {
         System.exit(0);
     }
 
-    // ================================================================ вспомогательные методы
+    
 
-    /** Здесь используется паттерн "Строитель": собираем задание из значений полей окна. */
+    
     private BackupJob buildJob() {
         ChangeDetectionStrategy strategy = reliableModeButton.isSelected()
                 ? new ReliableHashStrategy()
@@ -407,7 +406,6 @@ public class MainWindow extends JFrame {
     }
 
     /**
-     * Запускает долгую операцию в фоновом потоке. Пока она идёт, кнопки заблокированы.
      *
      * @param silent true — результат пишется в строку состояния (для таймера), false — во всплывающее окно
      */
@@ -478,7 +476,7 @@ public class MainWindow extends JFrame {
         return tableModel.getBackupAt(backupTable.convertRowIndexToModel(row));
     }
 
-    /** Папка-хранилище из поля ввода или null, если она не указана или не существует. */
+    
     private Path getStorageDirOrNull() {
         String text = storageField.getText().trim();
         if (text.isEmpty()) {
@@ -492,7 +490,7 @@ public class MainWindow extends JFrame {
         }
     }
 
-    /** Открывает диалог выбора папки. Возвращает true, если папка выбрана. */
+    
     private boolean chooseFolder(JTextField field, String title) {
         JFileChooser chooser = new JFileChooser();
         chooser.setDialogTitle(title);
@@ -509,7 +507,7 @@ public class MainWindow extends JFrame {
         return true;
     }
 
-    /** Если пользователь зашёл в папку и нажал кнопку, ничего не выделив, берём текущую папку. */
+    
     private static File selectedFolder(JFileChooser chooser) {
         return chooser.getSelectedFile() != null ? chooser.getSelectedFile() : chooser.getCurrentDirectory();
     }
@@ -549,12 +547,12 @@ public class MainWindow extends JFrame {
         return text.toString();
     }
 
-    /** Текст ошибки для пользователя — без стектрейсов и названий классов. */
+    
     private static String toUserMessage(Throwable error) {
         if (error instanceof BackupException || error instanceof IllegalArgumentException) {
             return error.getMessage();
         }
-        error.printStackTrace(); // подробности — только в консоль для разработчика
+        error.printStackTrace(); 
         return "Произошла непредвиденная ошибка" + (error.getMessage() == null ? "." : ": " + error.getMessage());
     }
 

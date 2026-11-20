@@ -48,7 +48,7 @@ class BackupFacadeTest {
                 .build();
     }
 
-    /** Изменения после полной копии: один файл изменён, один добавлен, один удалён. */
+    
     private void changeSourceFolder() throws IOException {
         write("edit.txt", "версия 2 — текст стал длиннее");
         write("new.txt", "новый файл");
@@ -76,14 +76,14 @@ class BackupFacadeTest {
         changeSourceFolder();
         BackupManifest incremental = facade.createIncrementalBackup(job);
 
-        // Восстановление полной копии — исходное состояние
+        
         Path restoredFull = tempDir.resolve("restored-full");
         facade.restoreBackup(storage, full, restoredFull);
         assertEquals("версия 1", read(restoredFull, "edit.txt"));
         assertTrue(Files.exists(restoredFull.resolve("docs/remove.txt")));
         assertFalse(Files.exists(restoredFull.resolve("new.txt")));
 
-        // Восстановление инкремента — цепочка "полная + инкремент", удалённый файл должен исчезнуть
+        
         Path restoredIncremental = tempDir.resolve("restored-incremental");
         facade.restoreBackup(storage, incremental, restoredIncremental);
         assertEquals("этот файл не меняется", read(restoredIncremental, "keep.txt"));

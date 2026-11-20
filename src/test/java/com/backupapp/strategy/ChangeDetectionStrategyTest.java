@@ -43,7 +43,7 @@ class ChangeDetectionStrategyTest {
         FileTime originalTime = Files.getLastModifiedTime(file);
         FileEntry before = describe(file);
 
-        // Содержимое другое, но размер тот же, а дату "вернули" назад
+        
         Files.writeString(file, "BBBB");
         Files.setLastModifiedTime(file, originalTime);
         FileEntry after = describe(file);
@@ -58,7 +58,7 @@ class ChangeDetectionStrategyTest {
         Files.writeString(file, "ничего не поменялось");
         FileEntry before = describe(file);
 
-        // Файл "потрогали": дата новая, содержимое прежнее
+        
         long newTime = Files.getLastModifiedTime(file).toMillis() + 60_000;
         Files.setLastModifiedTime(file, FileTime.fromMillis(newTime));
         FileEntry after = describe(file);
@@ -67,7 +67,7 @@ class ChangeDetectionStrategyTest {
         assertFalse(reliable.hasChanged(before, after, file));
     }
 
-    /** Сведения о файле так, как их записал бы манифест (вместе с хэшем). */
+    
     private static FileEntry describe(Path file) throws IOException {
         return new FileEntry(file.getFileName().toString(), Files.size(file),
                 Files.getLastModifiedTime(file).toMillis(), ReliableHashStrategy.sha256(file));

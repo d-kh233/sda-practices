@@ -22,7 +22,7 @@ public class BackupTableModel extends AbstractTableModel {
     public void setBackups(List<BackupManifest> newBackups) {
         backups.clear();
         backups.addAll(newBackups);
-        Collections.reverse(backups); // каталог отдаёт от старых к новым, а показываем новые сверху
+        Collections.reverse(backups); 
         fireTableDataChanged();
     }
 

@@ -16,7 +16,7 @@
     <properties>
         <!-- Требуемая версия JDK (не ниже 17) -->
         <maven.compiler.release>17</maven.compiler.release>
-        <!-- Без этой строки на Windows русские строки в коде могут превратиться в "кракозябры" -->
+        <!-- настройка кодировки -->
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <!-- Точка входа приложения -->
         <main.class>com.backupapp.Main</main.class>
@@ -81,7 +81,7 @@
                             <!-- Не создавать dependency-reduced-pom.xml в корне проекта -->
                             <createDependencyReducedPom>false</createDependencyReducedPom>
                             <transformers>
-                                <!-- Прописывает Main-Class в MANIFEST.MF, чтобы работал java -jar -->
+                                
                                 <transformer implementation="org.apache.maven.plugins.shade.resource.ManifestResourceTransformer">
                                     <mainClass>${main.class}</mainClass>
                                     <manifestEntries>

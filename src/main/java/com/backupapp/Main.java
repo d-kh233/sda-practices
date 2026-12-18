@@ -13,7 +13,8 @@ import javax.swing.UIManager;
 public class Main {
 
     public static void main(String[] args) {
-        FlatLightLaf.setup();          
+       
+        FlatLightLaf.setup();    
         translateStandardDialogs();
 
         // Все действия с окнами Swing выполняются в специальном потоке EDT
